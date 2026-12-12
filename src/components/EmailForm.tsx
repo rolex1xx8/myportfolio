@@ -10,18 +10,25 @@ type Status = "idle" | "sending" | "success" | "error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function sendToSheet(payload: Payload): Promise<void> {
+// Posts to the Apps Script webhook (Sheet row + thank-you email) and reads its
+// {ok} reply. Returns false on any failure; never throws, so the Firestore
+// save does not depend on it. No-op (true) when the URL is not configured.
+async function sendToSheet(payload: Payload): Promise<boolean> {
   const url = import.meta.env.VITE_SHEETS_WEBHOOK_URL as string | undefined;
-  if (!url) return;
+  if (!url) return true;
   try {
-    await fetch(url, {
+    // text/plain keeps this a "simple" request (no CORS preflight, which Apps Script can't answer)
+    const res = await fetch(url, {
       method: "POST",
-      mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload),
     });
+    const body = await res.json();
+    if (!body.ok) console.error("Sheet webhook rejected: ", body.error);
+    return body.ok === true;
   } catch (err) {
     console.error("Sheet webhook failed: ", err);
+    return false;
   }
 }
 
@@ -31,10 +38,18 @@ export function EmailForm({ onClose }: { onClose?: () => void }) {
   const [description, setDescription] = React.useState<string>("");
   const [status, setStatus] = React.useState<Status>("idle");
   const [message, setMessage] = React.useState<string>("");
+  const [website, setWebsite] = React.useState<string>(""); // honeypot: real users never see or fill it
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
+
+    if (website) {
+      // Bot filled the hidden field: fake success, save nothing.
+      setStatus("success");
+      setMessage("Thanks! Your message was sent. Check your inbox for a confirmation.");
+      return;
+    }
 
     const payload: Payload = {
       name: fullName.trim(),
@@ -64,9 +79,13 @@ export function EmailForm({ onClose }: { onClose?: () => void }) {
       return;
     }
 
-    await sendToSheet(payload);
+    const sheetOk = await sendToSheet(payload);
     setStatus("success");
-    setMessage("Thanks! Your message was sent. Check your inbox for a confirmation.");
+    setMessage(
+      sheetOk
+        ? "Thanks! Your message was sent. Check your inbox for a confirmation."
+        : "Thanks! Your message was saved, but the confirmation email may be delayed."
+    );
     setFullName("");
     setEmail("");
     setDescription("");
@@ -128,6 +147,17 @@ export function EmailForm({ onClose }: { onClose?: () => void }) {
             className="bg-[#101010] border-white/15 text-[#F4F4F6] placeholder:text-white/30 rounded-xl p-4 focus:border-[#B9F12F] focus:ring-1 focus:ring-[#B9F12F]"
           />
         </div>
+
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-0 w-0 opacity-0"
+        />
 
         {message && (
           <p
