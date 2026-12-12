@@ -47,7 +47,7 @@ const ScrollToSection = () => {
 
 function App() {
   return (
-    <>
+    <div className="min-h-screen bg-midnight text-pearl selection:bg-neon selection:text-midnight overflow-x-clip">
       <Navbar />
 
       <ScrollToSection />
@@ -59,7 +59,7 @@ function App() {
       <ExperienceCard />
       <ApprochCard />
       <Footer />
-    </>
+    </div>
   );
 }
 

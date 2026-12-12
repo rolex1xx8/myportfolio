@@ -60,6 +60,10 @@ export default {
       colors: {
         primary: "var(--primary)",
         secondary: "var(--secondary)",
+        // named to avoid shadowing Tailwind's built-in teal/lime scales
+        midnight: "var(--color-midnight-teal)",
+        pearl: "var(--color-soft-pearl)",
+        neon: "var(--color-neon-lime)",
       },
     },
   },

@@ -18,14 +18,68 @@ body {
 }
 
 :root {
-  --background: #001414;
-  --secondary: #f7f9ac;
-  --primary: #ffffff;
+  --color-midnight-teal: #0B3048;
+  --color-soft-pearl: #F2F0E9;
+  --color-neon-lime: #B9F12F;
+
+  --color-page-dark: var(--color-midnight-teal);
+  --color-page-light: var(--color-soft-pearl);
+  --color-text-dark: var(--color-midnight-teal);
+  --color-text-light: var(--color-soft-pearl);
+  --color-accent: var(--color-neon-lime);
+
+  --background: var(--color-midnight-teal);
+  --secondary: var(--color-neon-lime);
+  --primary: var(--color-soft-pearl);
 }
 
 .heading {
   font-size: 2.5vmax;
   font-weight: 700;
+}
+
+/* Display type scale (keeps the existing Merriweather / Josefin Sans pair) */
+.heading-xxl {
+  font-family: "Merriweather", serif;
+  font-size: clamp(2.6rem, 8vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+}
+
+.heading-xl {
+  font-family: "Merriweather", serif;
+  font-size: clamp(2rem, 5.5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 900;
+}
+
+.eyebrow-l {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.theme-light {
+  background-color: var(--color-soft-pearl);
+  color: var(--color-midnight-teal);
+}
+
+.theme-dark {
+  background-color: var(--color-midnight-teal);
+  color: var(--color-soft-pearl);
+}
+
+::selection {
+  background-color: var(--color-neon-lime);
+  color: var(--color-midnight-teal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon-lime);
+  outline-offset: 3px;
 }
 
 .headingStyle {
@@ -47,22 +101,22 @@ body {
 /* For WebKit Browsers */
 ::-webkit-scrollbar {
   width: 12px;
-  background-color: #001414;
+  background-color: var(--color-midnight-teal);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #c1c2d3;
-  border: 2px solid #001414;
+  background-color: var(--color-soft-pearl);
+  border: 2px solid var(--color-midnight-teal);
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-track {
   border-radius: 6px;
-  background-color: #001414;
+  background-color: var(--color-midnight-teal);
 }
 
 /* For Firefox */
 html {
-  scrollbar-color: #c1c2d3 #001414;
+  scrollbar-color: var(--color-soft-pearl) var(--color-midnight-teal);
   scrollbar-width: thin;
 }
