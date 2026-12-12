@@ -1,10 +1,26 @@
 import flattenColorPalette from "tailwindcss/lib/util/flattenColorPalette";
 import svgToDataUri from "mini-svg-data-uri";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{ts,tsx}", "./index.html"],
   theme: {
     extend: {
+      colors: {
+        "midnight-teal": "#0B3048",
+        "soft-pearl": "#F2F0E9",
+        "neon-lime": "#B9F12F",
+        primary: "var(--color-primary)",
+        secondary: "var(--color-secondary)",
+        accent: "var(--color-accent)",
+        surface: "var(--color-surface)",
+        "surface-dark": "var(--color-surface-dark)",
+        "surface-light": "var(--color-surface-light)",
+      },
+      fontFamily: {
+        display: ["Merriweather", "serif"],
+        body: ["Josefin Sans", "sans-serif"],
+      },
       animation: {
         spotlight: "spotlight 2s ease .75s 1 forwards",
         shimmer: "shimmer 2s linear infinite",
@@ -12,9 +28,14 @@ export default {
           "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
         up: "upper var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
         down: "lower var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
+        float: "floatDrift 6s ease-in-out infinite",
+        pulseGlow: "pulseGlow 3s ease-in-out infinite",
       },
       boxShadow: {
         input: `0px 2px 3px -1px rgba(0,0,0,0.1), 0px 1px 0px 0px rgba(25,28,33,0.02), 0px 0px 0px 1px rgba(25,28,33,0.08)`,
+        "teal-card": "0 20px 40px -15px rgba(11, 48, 72, 0.4)",
+        "lime-glow": "0 0 25px -5px rgba(185, 241, 47, 0.35)",
+        "pearl-card": "0 10px 30px -10px rgba(0, 0, 0, 0.08)",
       },
       keyframes: {
         spotlight: {
@@ -56,10 +77,24 @@ export default {
             transform: "translateY(0)",
           },
         },
-      },
-      colors: {
-        primary: "var(--primary)",
-        secondary: "var(--secondary)",
+        floatDrift: {
+          "0%, 100%": {
+            transform: "translateY(0px) rotate(0deg)",
+          },
+          "50%": {
+            transform: "translateY(-8px) rotate(1deg)",
+          },
+        },
+        pulseGlow: {
+          "0%, 100%": {
+            opacity: "0.6",
+            transform: "scale(1)",
+          },
+          "50%": {
+            opacity: "1",
+            transform: "scale(1.05)",
+          },
+        },
       },
     },
   },
@@ -90,9 +125,9 @@ export default {
   ],
 };
 
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
+function addVariablesForColors({ addBase, theme }: Record<string, Function>) {
+  const allColors = flattenColorPalette(theme("colors"));
+  const newVars = Object.fromEntries(
     Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
   );
 

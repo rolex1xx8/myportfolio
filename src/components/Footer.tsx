@@ -1,84 +1,122 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  IconArrowUpRight,
   IconBrandGithub,
   IconBrandLinkedin,
   IconMail,
+  IconSparkles,
+  IconX,
 } from "@tabler/icons-react";
-import { Link } from "react-router-dom";
-import { Modal, ModalBody, ModalTrigger } from "./AnimatedCard";
+import { AnimatePresence, motion } from "framer-motion";
+import EyeFollowButton from "./ui/EyeFollowButton";
 import { EmailForm } from "./EmailForm";
 
-const Footer = () => {
+export const Footer: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
-    <footer
-      className='bg-grid-[#262626]/[0.15] flex flex-col items-center gap-[6vmin] py-[3vmax] my-[2vmax] mx-[3vmax]'
-      id='contact'
-    >
-      <h1 className='text-primary text-3xl md:text-5xl font-bold text-center max-w-5xl headingStyle'>
-        Let&apos;s build something{" "}
-        <span className='text-secondary'>amazing</span> together. Connect with
-        me.
-      </h1>
-      <p className='text-xl text-neutral-300 text-center'>
-        Reach out to me today and let&apos;s discuss how I can help you achieve
-        your goals
-      </p>
-      <Modal>
-        <ModalTrigger className='text-white flex justify-center group/modal-btn'>
-          <button
-            type='button'
-            className='relative inline-flex h-12 overflow-hidden rounded-md p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50'
-          >
-            <span className='absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[linear-gradient(180deg,_rgba(54,_55,_73,_0.43)_0%,_rgba(54,_55,_73,_0.49)_100%)]' />
-            <span className='inline-flex h-full gap-2 w-full cursor-pointer items-center justify-center rounded-md bg-[linear-gradient(92.94deg,_#041D1B_6.58%,_#0C2319_103.22%)] px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl'>
-              <span>Contact me now</span>
-              <span>
-                <IconArrowUpRight stroke={2} />
-              </span>
-            </span>
-          </button>
-        </ModalTrigger>
-        <ModalBody>
-          <EmailForm />
-        </ModalBody>
-      </Modal>
-      <div className='flex flex-col sm:flex-row items-center justify-between self-stretch gap-4 md:gap-0'>
-        <p className='text-white text-lg'>Copyright &copy;{new Date().getFullYear()} Aniket Saha</p>
-        <div className='flex items-center gap-2'>
-          <Link
-            to='mailto:sahaaniket720@gmail.com'
-            style={{
-              background: `radial-gradient(100% 100% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%)`,
-            }}
-            className='rounded-2xl border p-2 border-gray-100 bg-clip-padding backdrop-filter backdrop-blur isolate'
-          >
-            <IconMail stroke={2} className='text-white w-8 h-8' />
-          </Link>
-          <Link
-            to='https://github.com/rolex1xx8'
-            target='_blank'
-            referrerPolicy='no-referrer'
-            style={{
-              background: `radial-gradient(100% 100% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%)`,
-            }}
-            className='rounded-2xl border p-2 border-gray-100 bg-clip-padding backdrop-filter backdrop-blur isolate'
-          >
-            <IconBrandGithub stroke={2} className='text-white w-8 h-8' />
-          </Link>
-          <Link
-            to='https://www.linkedin.com/in/aniket-saha-536048210/'
-            target='_blank'
-            referrerPolicy='no-referrer'
-            style={{
-              background: `radial-gradient(100% 100% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%)`,
-            }}
-            className='rounded-2xl border p-2 border-gray-100 bg-clip-padding backdrop-filter backdrop-blur isolate'
-          >
-            <IconBrandLinkedin stroke={2} className='text-white w-8 h-8' />
-          </Link>
+    <>
+      <footer
+        id="contact"
+        className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-[#101010] text-[#F4F4F4] border-t border-white/10 overflow-hidden"
+      >
+        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto mb-24">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#F4F4F4] eyebrow-l mb-8">
+            <IconSparkles size={14} className="text-[#B9F12F]" />
+            <span>Get in Touch</span>
+          </div>
+
+          <h2 className="heading-xl text-[#F4F4F4] leading-[1.02] mb-8">
+            <span className="font-light">Let&apos;s build something </span>
+            <span className="font-black text-[#F4F4F4]">amazing</span>
+            <span> together. Connect with me.</span>
+          </h2>
+
+          <p className="text-base sm:text-xl text-[#F4F4F4]/70 paraStyle mb-12 max-w-2xl leading-relaxed">
+            Reach out to me today and let&apos;s discuss how I can help you achieve your goals
+          </p>
+
+          {/* EyeFollowButton CTA */}
+          <div className="hover:scale-105 transition-transform duration-300">
+            <EyeFollowButton
+              text="Contact me now"
+              onClick={() => setIsModalOpen(true)}
+              variant="primary"
+              className="text-base sm:text-lg px-9 py-4 shadow-2xl"
+            />
+          </div>
         </div>
-      </div>
-    </footer>
+
+        {/* Bottom Bar: Copyright & Social Links with Extrafazant draw-lines */}
+        <div className="relative z-10 pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 max-w-7xl mx-auto">
+          <p className="text-sm text-[#F4F4F4]/50 font-mono">
+            Copyright &copy;{new Date().getFullYear()} Aniket Saha
+          </p>
+
+          <div className="flex items-center gap-4">
+            <Link
+              to="mailto:sahaaniket720@gmail.com"
+              className="p-3 rounded-full bg-white/5 border border-white/10 text-[#F4F4F4] hover:text-[#101010] hover:bg-[#B9F12F] hover:border-[#B9F12F] transition-all duration-300 hover:scale-110"
+              aria-label="Email Aniket Saha"
+            >
+              <IconMail stroke={2} className="w-5 h-5" />
+            </Link>
+            <Link
+              to="https://github.com/rolex1xx8"
+              target="_blank"
+              referrerPolicy="no-referrer"
+              className="p-3 rounded-full bg-white/5 border border-white/10 text-[#F4F4F4] hover:text-[#101010] hover:bg-[#B9F12F] hover:border-[#B9F12F] transition-all duration-300 hover:scale-110"
+              aria-label="GitHub Profile"
+            >
+              <IconBrandGithub stroke={2} className="w-5 h-5" />
+            </Link>
+            <Link
+              to="https://www.linkedin.com/in/aniket-saha-536048210/"
+              target="_blank"
+              referrerPolicy="no-referrer"
+              className="p-3 rounded-full bg-white/5 border border-white/10 text-[#F4F4F4] hover:text-[#101010] hover:bg-[#B9F12F] hover:border-[#B9F12F] transition-all duration-300 hover:scale-110"
+              aria-label="LinkedIn Profile"
+            >
+              <IconBrandLinkedin stroke={2} className="w-5 h-5" />
+            </Link>
+          </div>
+        </div>
+      </footer>
+
+      {/* Accessible Contact Modal Dialog */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsModalOpen(false)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-xl"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 20 }}
+              transition={{ type: "spring", damping: 28, stiffness: 350 }}
+              className="relative w-full max-w-lg bg-[#181818] rounded-[2.5rem] p-6 sm:p-10 border border-white/15 shadow-2xl z-10 max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-6 right-6 p-2 rounded-full bg-white/5 text-[#F4F4F4]/80 hover:text-[#B9F12F] hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#B9F12F]"
+                aria-label="Close contact dialog"
+              >
+                <IconX size={20} />
+              </button>
+
+              <EmailForm onClose={() => setIsModalOpen(false)} />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

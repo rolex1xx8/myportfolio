@@ -1,268 +1,178 @@
-import { useEffect, useState } from "react";
-
-import { HeadingSlogan } from "./HeadingSlogan";
+import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../utils/firebase";
-import { JSX } from "react/jsx-runtime";
-import PinContainer from "./ui/projects/PinContainer";
-import AnimatedTooltip from "./ui/projects/AnimatedTooltip";
+import { fallbackProjects, ProjectItem } from "../data/projectsData";
+import { IconArrowUpRight, IconBriefcase } from "@tabler/icons-react";
 
-export default function Projects() {
-  const [projects, setProjects] = useState<any[]>([]);
+const TECH_ICON_MAP: Record<string, { label: string; icon: string }> = {
+  vite: { label: "Vite", icon: "/vite-icon.svg" },
+  tailwind: { label: "Tailwind", icon: "/tailwind-icon.svg" },
+  "framer-motion": { label: "Framer Motion", icon: "/framer-icon.svg" },
+  react: { label: "React", icon: "/react-icon.svg" },
+  github: { label: "GitHub", icon: "/github-icon.svg" },
+  express: { label: "Express", icon: "/express-js.svg" },
+  vercel: { label: "Vercel", icon: "/vercel.svg" },
+  threejs: { label: "Three.js", icon: "/three-js.svg" },
+  typescript: { label: "TypeScript", icon: "/typescript.svg" },
+  next: { label: "Next.js", icon: "/nextjs.svg" },
+  netlify: { label: "Netlify", icon: "/netlify-icon.svg" },
+};
+
+export const Projects: React.FC = () => {
+  const [projects, setProjects] = useState<ProjectItem[]>(fallbackProjects);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const fetchData = async () => {
-      const querySnapshot = await getDocs(collection(db, "MyProjects"));
-      const dataList = querySnapshot.docs.map((doc) => doc.data());
-      setProjects(dataList);
+    let isMounted = true;
+    const fetchFirestoreProjects = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, "MyProjects"));
+        if (!isMounted || querySnapshot.empty) return;
+        const liveList = querySnapshot.docs.map((doc) => {
+          const d = doc.data();
+          return {
+            id: doc.id,
+            title: d.title || "",
+            description: d.description || "",
+            uri: d.uri || "",
+            cover: d.cover || "",
+            tech: Array.isArray(d.tech) ? d.tech : [],
+          };
+        });
+        if (liveList.length > 0) {
+          setProjects(liveList);
+        }
+      } catch (err) {
+        console.warn("Using offline fallback project catalog:", err);
+      }
     };
 
-    fetchData();
+    fetchFirestoreProjects();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  function techIcons(techs: string[]) {
-    let returnable: { id: number; name: string; icon: JSX.Element }[] = [];
-    techs.forEach((elm, index) => {
-      switch (elm) {
-        case "vite":
-          returnable.push({
-            id: index,
-            name: "Vite",
-            icon: (
-              <img
-                src="/vite-icon.svg"
-                alt="vite"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "tailwind":
-          returnable.push({
-            id: index,
-            name: "Tailwind",
-            icon: (
-              <img
-                src="/tailwind-icon.svg"
-                alt="tailwind"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "framer-motion":
-          returnable.push({
-            id: index,
-            name: "Framer Motion",
-            icon: (
-              <img
-                src="/framer-icon.svg"
-                alt="framer-motion"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "react":
-          returnable.push({
-            id: index,
-            name: "React",
-            icon: (
-              <img
-                src="/react-icon.svg"
-                alt="react"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "github":
-          returnable.push({
-            id: index,
-            name: "Github",
-            icon: (
-              <img
-                src="/github-icon.svg"
-                alt="github"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "express":
-          returnable.push({
-            id: index,
-            name: "Express",
-            icon: (
-              <img
-                src="/express-js.svg"
-                alt="express"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "vercel":
-          returnable.push({
-            id: index,
-            name: "Vercel",
-            icon: (
-              <img
-                src="/vercel.svg"
-                alt="vercel"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "threejs":
-          returnable.push({
-            id: index,
-            name: "Three js",
-            icon: (
-              <img
-                src="/three-js.svg"
-                alt="threejs"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "typescript":
-          returnable.push({
-            id: index,
-            name: "Typescript",
-            icon: (
-              <img
-                src="/typescript.svg"
-                alt="typescript"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "next":
-          returnable.push({
-            id: index,
-            name: "Nextjs",
-            icon: (
-              <img
-                src="/nextjs.svg"
-                alt="nextjs"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        case "netlify":
-          returnable.push({
-            id: index,
-            name: "Netlify",
-            icon: (
-              <img
-                src="/netlify-icon.svg"
-                alt="netlify"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
-              />
-            ),
-          });
-          break;
-        default:
-          break;
-      }
-    });
-    return returnable;
-  }
-
   return (
-    <main id="project" className="my-12">
-      <div className="text-4xl md:text-7xl font-bold text-center text-primary">
-        <HeadingSlogan words="Some of my " />
-        <HeadingSlogan words=" recent projects" className="text-secondary" />
-      </div>
-      <div className="flex flex-wrap items-center justify-center p-4 gap-16 mt-10">
-        {projects.length > 0 &&
-          projects.map((project, index) => (
-            <div
-              className="lg:min-h-[32.5rem] h-[25rem] flex items-center justify-center xl:w-[25vmax] sm:w-96 w-[80vw] hover:z-[1000] m-4"
-              key={index}
-            >
-              <PinContainer title="Visit Site" href={project.uri}>
-                <div className="flex flex-col p-2 tracking-tight text-slate-100/50 w-[40vmax] md:w-[45vmax] lg:w-[35vmax] xl:w-[25vmax] gap-2">
-                  <div className="bg-[url('/project-cover.png')] bg-cover sm:p-8 pb-0 flex items-end mb-4 h-[15vmax] md:h-[18vmax] xl:h-[12vmax] overflow-hidden">
+    <section id="project" className="py-32 px-4 sm:px-6 lg:px-8 bg-[#101010] text-[#F4F4F4]">
+      <div className="max-w-7xl mx-auto">
+        {/* Extrafazant Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-24">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#F4F4F4] eyebrow-l mb-6">
+            <IconBriefcase size={14} className="text-[#B9F12F]" />
+            <span>Selected Works</span>
+          </div>
+          <h2 className="heading-xl text-[#F4F4F4]">
+            <span className="font-light">Some of my </span>
+            <span className="font-black text-[#F4F4F4]">recent projects</span>
+          </h2>
+          <p className="mt-6 text-base sm:text-lg text-[#F4F4F4]/70 paraStyle leading-relaxed">
+            A curated collection of web applications, platforms, and digital products engineered with scalability, performance, and user-centric design.
+          </p>
+        </div>
+
+        {/* Projects Grid: Extrafazant Cinematic Dark Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          {projects.map((project, index) => {
+            const formattedIndex = String(index + 1).padStart(2, "0");
+            const totalCount = String(projects.length).padStart(2, "0");
+
+            return (
+              <motion.article
+                key={project.id || project.title + index}
+                initial={shouldReduceMotion ? {} : { opacity: 0, y: 30 }}
+                whileInView={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: (index % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="group rounded-[2.5rem] bg-[#181818] border border-white/10 hover:border-white/25 shadow-2xl transition-all duration-500 flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  {/* Media Frame */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0c0c0c] border-b border-white/10">
                     <img
                       src={project.cover}
-                      alt="project_cover"
-                      className="w-full"
+                      alt={project.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.src = "/project-cover.png";
+                      }}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent opacity-80" />
+
+                    {/* Extrafazant Index Badge */}
+                    <div className="absolute top-5 left-5">
+                      <span className="px-3 py-1 rounded-full bg-[#101010]/90 backdrop-blur-md border border-white/10 text-xs font-mono font-bold text-[#F4F4F4] tracking-widest uppercase">
+                        [{formattedIndex} / {totalCount}]
+                      </span>
+                    </div>
+
+                    {/* Circular Live Arrow Button */}
+                    <a
+                      href={project.uri}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#101010]/90 text-[#F4F4F4] group-hover:bg-[#B9F12F] group-hover:text-[#101010] backdrop-blur-md border border-white/15 flex items-center justify-center transition-all duration-300 shadow-lg group-hover:scale-110"
+                      aria-label={`Visit ${project.title}`}
+                    >
+                      <IconArrowUpRight size={20} stroke={2.5} />
+                    </a>
                   </div>
-                  <h3 className="max-w-xs headingStyle mt-4 !pb-2 !m-0 font-bold text-xl sm:text-2xl text-secondary">
-                    {project.title}
-                  </h3>
-                  <div className="text-sm sm:text-lg !m-0 !p-0 font-normal">
-                    <span className="text-slate-300 line-clamp-4">
+
+                  {/* Details */}
+                  <div className="p-8 sm:p-10">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F4] headingStyle mb-3">
+                      <span className="draw-line-hover">{project.title}</span>
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#F4F4F4]/70 leading-relaxed line-clamp-3 font-normal paraStyle">
                       {project.description}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between mt-4">
-                    <div className="flex flex-row items-center justify-center">
-                      <AnimatedTooltip items={techIcons(project.tech)} />
-                    </div>
-                    <div className="">
-                      <p className="text-secondary text-[4vmin] sm:text-[2.5vmin]">
-                        Check Live --&gt;
-                      </p>
-                    </div>
+                    </p>
                   </div>
                 </div>
-              </PinContainer>
-            </div>
-          ))}
+
+                {/* Bottom Metadata */}
+                <div className="px-8 pb-8 sm:px-10 sm:pb-10 pt-4 border-t border-white/5 flex items-center justify-between flex-wrap gap-4">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {project.tech.map((t) => {
+                      const info = TECH_ICON_MAP[t] || { label: t, icon: "" };
+                      return (
+                        <span
+                          key={t}
+                          title={info.label}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-[#F4F4F4]/90"
+                        >
+                          {info.icon && (
+                            <img
+                              src={info.icon}
+                              alt=""
+                              className="w-3.5 h-3.5 object-contain"
+                            />
+                          )}
+                          <span>{info.label}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+
+                  <a
+                    href={project.uri}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#B9F12F] uppercase tracking-wider group-hover:underline"
+                  >
+                    <span>Launch</span>
+                    <IconArrowUpRight size={14} />
+                  </a>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
-    </main>
+    </section>
   );
-}
+};
+
+export default Projects;

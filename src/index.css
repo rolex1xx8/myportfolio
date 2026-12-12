@@ -1,68 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap");
-
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Extrafazant Design System Swatches */
+  --color-black: #101010;
+  --color-off-white: #F4F4F4;
+  --color-blue: #0038FF;
+  --color-orange: #FF5F04;
+  --color-neon-lime: #B9F12F;
+  --color-pink: #FF77CD;
+
+  /* Theme mappings */
+  --bg-primary: var(--color-off-white);
+  --text-primary: var(--color-black);
+  --color-accent: var(--color-neon-lime);
+}
+
 * {
-  padding: 0%;
-  margin: 0%;
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #101010 #F4F4F4;
+  scrollbar-width: thin;
+}
+
 body {
-  background: var(--background);
-  font-family: "Josefin Sans", sans-serif;
+  background-color: var(--color-off-white);
+  color: var(--color-black);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-:root {
-  --background: #001414;
-  --secondary: #f7f9ac;
-  --primary: #ffffff;
+/* Extrafazant Typography System */
+.heading-xxl {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(3.2rem, 9.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 800;
 }
 
-.heading {
-  font-size: 2.5vmax;
-  font-weight: 700;
+.heading-xl {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.heading-alt {
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow-l {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-family: "Inter", monospace;
 }
 
 .headingStyle {
-  font-family: "Merriweather", serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 .paraStyle {
-  font-family: "Josefin Sans", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
 }
 
-.gradient-border {
-  border-image-source: linear-gradient(
-    180deg,
-    rgba(54, 55, 73, 0.43) 0%,
-    rgba(54, 55, 73, 0.49) 100%
-  );
+/* Extrafazant Animated Draw-Line Micro-Interaction */
+.draw-line-hover {
+  position: relative;
+  display: inline-block;
 }
 
-/* For WebKit Browsers */
+.draw-line-hover::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.draw-line-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Extrafazant Circular Sliding Arrow Button */
+.btn-arrow-circle {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-arrow-icon {
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.group:hover .btn-arrow-icon-primary {
+  transform: translate(120%, -120%);
+}
+
+.group:hover .btn-arrow-icon-secondary {
+  transform: translate(0%, 0%);
+}
+
+/* Dark Theme Sections */
+.theme-dark {
+  background-color: #101010;
+  color: #F4F4F4;
+}
+
+/* Custom Scrollbar for WebKit */
 ::-webkit-scrollbar {
-  width: 12px;
-  background-color: #001414;
+  width: 8px;
+  background-color: #F4F4F4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #c1c2d3;
-  border: 2px solid #001414;
-  border-radius: 6px;
+  background-color: #101010;
+  border-radius: 4px;
 }
 
-::-webkit-scrollbar-track {
-  border-radius: 6px;
-  background-color: #001414;
+::-webkit-scrollbar-thumb:hover {
+  background-color: #B9F12F;
 }
 
-/* For Firefox */
-html {
-  scrollbar-color: #c1c2d3 #001414;
-  scrollbar-width: thin;
+/* Selection */
+::selection {
+  background-color: #101010;
+  color: #B9F12F;
+}
+
+.theme-dark ::selection {
+  background-color: #B9F12F;
+  color: #101010;
 }

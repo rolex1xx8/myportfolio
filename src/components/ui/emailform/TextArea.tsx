@@ -10,11 +10,11 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProp>(
 const radius = 100; // change this to increase the rdaius of the hover effect
 const [visible, setVisible] = React.useState(false);
 
-let mouseX = useMotionValue(0);
-let mouseY = useMotionValue(0);
+const mouseX = useMotionValue(0);
+const mouseY = useMotionValue(0);
 
-function handleMouseMove({ currentTarget, clientX, clientY }: any) {
-  let { left, top } = currentTarget.getBoundingClientRect();
+function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent<HTMLDivElement>) {
+  const { left, top } = currentTarget.getBoundingClientRect();
 
   mouseX.set(clientX - left);
   mouseY.set(clientY - top);

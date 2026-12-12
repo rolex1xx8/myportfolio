@@ -21,9 +21,9 @@ const Globe = ({ className }: { className?: string }) => {
       diffuse: 1.2,
       mapSamples: isMobile ? 8000 : 16000,
       mapBrightness: isMobile ? 4 : 6,
-      baseColor: [0.3, 0.3, 0.3],
-      markerColor: [0.1, 0.8, 1],
-      glowColor: [1, 1, 1],
+      baseColor: [0.043, 0.188, 0.282],
+      markerColor: [0.725, 0.945, 0.184],
+      glowColor: [0.949, 0.941, 0.914],
       markers: [
         // longitude latitude
         { location: [37.7595, -122.4367], size: 0.03 },
