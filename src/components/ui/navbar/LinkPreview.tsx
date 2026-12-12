@@ -75,7 +75,7 @@ const LinkPreview = ({
       >
         <HoverCardPrimitive.Trigger
           onMouseMove={handleMouseMove}
-          className={cn("text-white", className)}
+          className={cn("text-pearl", className)}
           href={url}
         >
           {children}
@@ -109,7 +109,7 @@ const LinkPreview = ({
               >
                 <Link
                   to={url}
-                  className="block p-1 bg-white border-2 border-transparent shadow rounded-xl hover:border-neutral-200 dark:hover:border-neutral-800"
+                  className="block p-1 bg-pearl border-2 border-transparent shadow rounded-xl hover:border-neutral-200 dark:hover:border-neutral-800"
                   style={{ fontSize: 0 }}
                 >
                   <img

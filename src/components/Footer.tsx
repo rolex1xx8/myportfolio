@@ -27,15 +27,10 @@ const Footer = () => {
         <ModalTrigger className='text-midnight flex justify-center group/modal-btn'>
           <button
             type='button'
-            className='relative inline-flex h-12 overflow-hidden rounded-md p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50'
+            className='inline-flex h-12 items-center justify-center gap-2 rounded-full bg-neon px-6 text-sm font-bold text-midnight hover:brightness-95 transition'
           >
-            <span className='absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[linear-gradient(180deg,_rgba(54,_55,_73,_0.43)_0%,_rgba(54,_55,_73,_0.49)_100%)]' />
-            <span className='inline-flex h-full gap-2 w-full cursor-pointer items-center justify-center rounded-md bg-[linear-gradient(92.94deg,_#041D1B_6.58%,_#0C2319_103.22%)] px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl'>
-              <span>Contact me now</span>
-              <span>
-                <IconArrowUpRight stroke={2} />
-              </span>
-            </span>
+            <span>Contact me now</span>
+            <IconArrowUpRight stroke={2} />
           </button>
         </ModalTrigger>
         <ModalBody>

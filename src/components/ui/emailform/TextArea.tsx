@@ -39,10 +39,9 @@ return (
       rows={5}
       className={cn(
         `flex w-full border-none bg-pearl/10 text-pearl shadow-input rounded-md px-3 py-2 text-sm  file:border-0 file:bg-transparent 
-      file:text-sm file:font-medium placeholder:text-pearl/50 dark:placeholder-text-neutral-600 
-      focus-visible:outline-none focus-visible:ring-[2px]  focus-visible:ring-neutral-600
+      file:text-sm file:font-medium placeholder:text-pearl/50 
+      focus-visible:outline-none focus-visible:ring-[2px]  focus-visible:ring-neon
        disabled:cursor-not-allowed disabled:opacity-50
-       dark:shadow-[0px_0px_1px_1px_var(--neutral-700)]
        group-hover/input:shadow-none transition duration-400
        `,
         className
