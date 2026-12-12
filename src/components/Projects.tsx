@@ -32,11 +32,7 @@ export default function Projects() {
               <img
                 src="/vite-icon.svg"
                 alt="vite"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -49,11 +45,7 @@ export default function Projects() {
               <img
                 src="/tailwind-icon.svg"
                 alt="tailwind"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -66,11 +58,7 @@ export default function Projects() {
               <img
                 src="/framer-icon.svg"
                 alt="framer-motion"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -83,11 +71,7 @@ export default function Projects() {
               <img
                 src="/react-icon.svg"
                 alt="react"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -100,11 +84,7 @@ export default function Projects() {
               <img
                 src="/github-icon.svg"
                 alt="github"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -117,11 +97,7 @@ export default function Projects() {
               <img
                 src="/express-js.svg"
                 alt="express"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -134,11 +110,7 @@ export default function Projects() {
               <img
                 src="/vercel.svg"
                 alt="vercel"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -151,11 +123,7 @@ export default function Projects() {
               <img
                 src="/three-js.svg"
                 alt="threejs"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -168,11 +136,7 @@ export default function Projects() {
               <img
                 src="/typescript.svg"
                 alt="typescript"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -185,11 +149,7 @@ export default function Projects() {
               <img
                 src="/nextjs.svg"
                 alt="nextjs"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -202,11 +162,7 @@ export default function Projects() {
               <img
                 src="/netlify-icon.svg"
                 alt="netlify"
-                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-neutral-800 rounded-full"
-                style={{
-                  background:
-                    "linear-gradient(103.4deg, #022626 16.66%, #000B0B 81.61%)",
-                }}
+                className="max-w-8 sm:max-w-12 max-h-8 sm:max-h-12 border border-pearl/30 bg-pearl rounded-full"
               />
             ),
           });
@@ -219,10 +175,10 @@ export default function Projects() {
   }
 
   return (
-    <main id="project" className="my-12">
-      <div className="text-4xl md:text-7xl font-bold text-center text-primary">
+    <main id="project" className="py-[6vmax] bg-pearl text-midnight">
+      <div className="text-4xl md:text-7xl font-bold text-center text-midnight">
         <HeadingSlogan words="Some of my " />
-        <HeadingSlogan words=" recent projects" className="text-secondary" />
+        <HeadingSlogan words=" recent projects" className="text-midnight/70" />
       </div>
       <div className="flex flex-wrap items-center justify-center p-4 gap-16 mt-10">
         {projects.length > 0 &&
@@ -232,7 +188,7 @@ export default function Projects() {
               key={index}
             >
               <PinContainer title="Visit Site" href={project.uri}>
-                <div className="flex flex-col p-2 tracking-tight text-slate-100/50 w-[40vmax] md:w-[45vmax] lg:w-[35vmax] xl:w-[25vmax] gap-2">
+                <div className="flex flex-col p-2 tracking-tight text-pearl/70 w-[40vmax] md:w-[45vmax] lg:w-[35vmax] xl:w-[25vmax] gap-2">
                   <div className="bg-[url('/project-cover.png')] bg-cover sm:p-8 pb-0 flex items-end mb-4 h-[15vmax] md:h-[18vmax] xl:h-[12vmax] overflow-hidden">
                     <img
                       src={project.cover}
@@ -240,11 +196,11 @@ export default function Projects() {
                       className="w-full"
                     />
                   </div>
-                  <h3 className="max-w-xs headingStyle mt-4 !pb-2 !m-0 font-bold text-xl sm:text-2xl text-secondary">
+                  <h3 className="max-w-xs headingStyle mt-4 !pb-2 !m-0 font-bold text-xl sm:text-2xl text-neon">
                     {project.title}
                   </h3>
                   <div className="text-sm sm:text-lg !m-0 !p-0 font-normal">
-                    <span className="text-slate-300 line-clamp-4">
+                    <span className="text-pearl/90 line-clamp-4">
                       {project.description}
                     </span>
                   </div>
@@ -253,7 +209,7 @@ export default function Projects() {
                       <AnimatedTooltip items={techIcons(project.tech)} />
                     </div>
                     <div className="">
-                      <p className="text-secondary text-[4vmin] sm:text-[2.5vmin]">
+                      <p className="text-neon text-[4vmin] sm:text-[2.5vmin]">
                         Check Live --&gt;
                       </p>
                     </div>

@@ -11,20 +11,20 @@ import { EmailForm } from "./EmailForm";
 const Footer = () => {
   return (
     <footer
-      className='bg-grid-[#262626]/[0.15] flex flex-col items-center gap-[6vmin] py-[3vmax] my-[2vmax] mx-[3vmax]'
+      className='bg-midnight text-pearl flex flex-col items-center gap-[6vmin] py-[6vmax] px-[3vmax]'
       id='contact'
     >
-      <h1 className='text-primary text-3xl md:text-5xl font-bold text-center max-w-5xl headingStyle'>
+      <h1 className='text-pearl text-3xl md:text-5xl font-bold text-center max-w-5xl headingStyle'>
         Let&apos;s build something{" "}
         <span className='text-secondary'>amazing</span> together. Connect with
         me.
       </h1>
-      <p className='text-xl text-neutral-300 text-center'>
+      <p className='text-xl text-pearl/80 text-center'>
         Reach out to me today and let&apos;s discuss how I can help you achieve
         your goals
       </p>
       <Modal>
-        <ModalTrigger className='text-white flex justify-center group/modal-btn'>
+        <ModalTrigger className='text-midnight flex justify-center group/modal-btn'>
           <button
             type='button'
             className='relative inline-flex h-12 overflow-hidden rounded-md p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50'
@@ -43,38 +43,30 @@ const Footer = () => {
         </ModalBody>
       </Modal>
       <div className='flex flex-col sm:flex-row items-center justify-between self-stretch gap-4 md:gap-0'>
-        <p className='text-white text-lg'>Copyright &copy;{new Date().getFullYear()} Aniket Saha</p>
+        <p className='text-pearl text-lg'>Copyright &copy;{new Date().getFullYear()} Aniket Saha</p>
         <div className='flex items-center gap-2'>
           <Link
+            aria-label='Email'
             to='mailto:sahaaniket720@gmail.com'
-            style={{
-              background: `radial-gradient(100% 100% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%)`,
-            }}
-            className='rounded-2xl border p-2 border-gray-100 bg-clip-padding backdrop-filter backdrop-blur isolate'
+            className='rounded-2xl border p-2 border-pearl/30 hover:border-neon hover:text-neon transition-colors'
           >
-            <IconMail stroke={2} className='text-white w-8 h-8' />
+            <IconMail stroke={2} className='w-8 h-8' />
           </Link>
           <Link
             to='https://github.com/rolex1xx8'
             target='_blank'
             referrerPolicy='no-referrer'
-            style={{
-              background: `radial-gradient(100% 100% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%)`,
-            }}
-            className='rounded-2xl border p-2 border-gray-100 bg-clip-padding backdrop-filter backdrop-blur isolate'
+            className='rounded-2xl border p-2 border-pearl/30 hover:border-neon hover:text-neon transition-colors'
           >
-            <IconBrandGithub stroke={2} className='text-white w-8 h-8' />
+            <IconBrandGithub stroke={2} className='w-8 h-8' />
           </Link>
           <Link
             to='https://www.linkedin.com/in/aniket-saha-536048210/'
             target='_blank'
             referrerPolicy='no-referrer'
-            style={{
-              background: `radial-gradient(100% 100% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%)`,
-            }}
-            className='rounded-2xl border p-2 border-gray-100 bg-clip-padding backdrop-filter backdrop-blur isolate'
+            className='rounded-2xl border p-2 border-pearl/30 hover:border-neon hover:text-neon transition-colors'
           >
-            <IconBrandLinkedin stroke={2} className='text-white w-8 h-8' />
+            <IconBrandLinkedin stroke={2} className='w-8 h-8' />
           </Link>
         </div>
       </div>

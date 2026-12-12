@@ -5,12 +5,12 @@ import Card from "./ui/approachcard/Card";
 export default function ApprochCard() {
   return (
     <div
-      className="flex flex-col gap-[8vmin] py-[2vmax] my-[2vmax]"
+      className="flex flex-col gap-[8vmin] py-[6vmax] bg-pearl text-midnight"
       id="approach"
     >
-      <div className="text-4xl md:text-7xl font-bold text-center text-primary">
+      <div className="text-4xl md:text-7xl font-bold text-center text-midnight">
         <HeadingSlogan words="My" />
-        <HeadingSlogan words=" project approch" className="text-secondary" />
+        <HeadingSlogan words=" project approch" className="text-midnight/70" />
       </div>
       <div className="flex flex-col md:flex-row justify-evenly gap-12 md:gap-0">
         <Card
@@ -20,7 +20,7 @@ export default function ApprochCard() {
         >
           <CanvasRevealEffect
             animationSpeed={5.1}
-            containerClassName="bg-[var(--background)]"
+            containerClassName="bg-midnight"
           />
         </Card>
         <Card
@@ -30,8 +30,8 @@ export default function ApprochCard() {
         >
           <CanvasRevealEffect
             animationSpeed={5.1}
-            colors={[[125, 211, 252]]}
-            containerClassName="bg-[var(--background)]"
+            colors={[[242, 240, 233]]}
+            containerClassName="bg-midnight"
           />
         </Card>
         <Card
@@ -41,11 +41,8 @@ export default function ApprochCard() {
         >
           <CanvasRevealEffect
             animationSpeed={5.1}
-            colors={[
-              [236, 72, 153],
-              [232, 121, 249],
-            ]}
-            containerClassName="bg-[var(--background)]"
+            colors={[[185, 241, 47]]}
+            containerClassName="bg-midnight"
           />
         </Card>
       </div>
