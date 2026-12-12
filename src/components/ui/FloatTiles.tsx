@@ -106,7 +106,7 @@ export const FloatTiles: React.FC<FloatTilesProps> = ({ skills, className }) => 
                 "border shadow-sm flex items-center gap-2.5",
                 isAccent
                   ? "bg-midnight border-midnight text-pearl hover:scale-105"
-                  : "bg-pearl border-midnight/15 text-midnight hover:border-midnight/40 hover:bg-pearl"
+                  : "bg-transparent border-midnight/30 text-midnight hover:border-midnight hover:bg-neon"
               )}
             >
               {/* Subtle indicator dot */}

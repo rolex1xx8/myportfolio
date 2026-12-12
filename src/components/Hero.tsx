@@ -1,47 +1,62 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { IconArrowUpRight } from "@tabler/icons-react";
-import { HeadingSlogan } from "./HeadingSlogan";
-import { Link } from "react-router-dom";
-import LampContainer from "./ui/hero/Lampcontainer";
+import AnimatedTextRotator from "./ui/AnimatedTextRotator";
+import EyeFollowButton from "./ui/EyeFollowButton";
 
 export function Hero() {
+  const reduce = useReducedMotion();
+  const rise = (delay: number) => ({
+    initial: reduce ? {} : { opacity: 0, y: 24 },
+    animate: reduce ? {} : { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] as const },
+  });
+
   return (
-    <div
-      className="min-h-[40rem] w-full rounded-md flex md:items-center md:justify-center antialiased relative overflow-hidden bg-gradient-to-b from-[var(--background)] to-transparent"
+    <header
       id="home"
+      className="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-16 overflow-hidden bg-midnight text-pearl"
     >
-      <div className="absolute top-0 left-0 w-full h-full bg-grid-[#262626]/[0.15]"></div>
-      <LampContainer className="">
-        <div className="p-4 max-w-7xl mx-auto relative z-10 w-full pt-0 md:pt-24 flex flex-col items-center gap-[2vmax] md:gap-[2.5vmin] top-0 md:top-16">
-          <p className="uppercase text-[#E4ECFF] tracking-widest text-center text-xs sm:text-sm">
-            welcome to my portfolio
-          </p>
-          <h1 className="text-[7vw] sm:text-[5vw] md:text-[4vmax] font-bold text-center text-primary">
-            <HeadingSlogan words="Hi, Myself" />
-            <HeadingSlogan words="Aniket Saha" className="text-secondary" />
-            <br />
-            <HeadingSlogan words="I am a" />
-            <HeadingSlogan
-              words="Full-Stack Tech Lead"
-              className="text-secondary"
-            />
-          </h1>
-          <p className="mt-4 font-normal text-sm sm:text-base md:text-[1.5vmax] text-neutral-300 max-w-xl text-center mx-auto px-4 md:px-0 lg:leading-[2vmax]">
-            Senior Full-Stack Engineer & Technical Lead with 3+ years of experience building scalable MERN stack architectures and leading engineering teams.
-          </p>
-          <Link
-            to="#project"
-            className="relative inline-flex h-12 overflow-hidden rounded-md p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50"
-          >
-            <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[linear-gradient(180deg,_rgba(54,_55,_73,_0.43)_0%,_rgba(54,_55,_73,_0.49)_100%)]" />
-            <span className="inline-flex h-full gap-2 w-full cursor-pointer items-center justify-center rounded-md bg-[linear-gradient(92.94deg,_#041D1B_6.58%,_#0C2319_103.22%)] px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-              <span>See my works</span>
-              <span>
-                <IconArrowUpRight stroke={2} />
-              </span>
-            </span>
-          </Link>
-        </div>
-      </LampContainer>
-    </div>
+      <div className="absolute inset-0 bg-grid-pearl/[0.04] pointer-events-none" aria-hidden="true" />
+      <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-center text-center">
+        <motion.p {...rise(0)} className="eyebrow-l text-pearl/70 mb-8">
+          welcome to my portfolio
+        </motion.p>
+
+        <motion.h1 {...rise(0.1)} className="heading-xxl max-w-5xl">
+          <span className="block font-light text-pearl/80">Hi, Myself</span>
+          <span className="block text-neon">Aniket Saha</span>
+        </motion.h1>
+
+        <motion.div
+          {...rise(0.25)}
+          className="mt-8 text-xl sm:text-3xl md:text-4xl font-semibold flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
+        >
+          <span className="text-pearl/70 font-light">I am a</span>
+          <AnimatedTextRotator
+            words={["Full-Stack Tech Lead"]}
+            className="text-neon border-b-2 border-neon pb-0.5 tracking-tight"
+          />
+        </motion.div>
+
+        <motion.p
+          {...rise(0.35)}
+          className="mt-8 max-w-2xl text-base sm:text-lg md:text-xl text-pearl/80 leading-relaxed paraStyle"
+        >
+          Senior Full-Stack Engineer & Technical Lead with 3+ years of experience building scalable MERN stack architectures and leading engineering teams.
+        </motion.p>
+
+        <motion.div {...rise(0.45)} className="mt-10">
+          <EyeFollowButton text="See my works" href="#project" />
+        </motion.div>
+      </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to About"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-pearl/50 hover:text-neon transition-colors"
+      >
+        <IconArrowUpRight className="rotate-[135deg]" size={22} />
+      </a>
+    </header>
   );
 }

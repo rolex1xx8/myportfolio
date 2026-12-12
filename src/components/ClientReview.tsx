@@ -4,14 +4,14 @@ import InfiniteMovingCards from "./ui/clientreview/InfiniteMovingCards";
 export default function ClientReview() {
   return (
     <main
-      className="flex flex-col gap-[4vmin] my-[2vmax] mx-4 sm:mx-[3vmax]"
+      className="flex flex-col gap-[4vmin] py-[6vmax] px-4 sm:px-[3vmax] bg-midnight text-pearl"
       id="reviews"
     >
-      <div className="text-4xl md:text-7xl font-bold text-center text-primary">
+      <div className="text-4xl md:text-7xl font-bold text-center text-pearl">
         <HeadingSlogan words="Reviews" />
         <HeadingSlogan
           words=" from satisfied clients"
-          className="text-secondary"
+          className="text-neon"
         />
       </div>
       <div className="h-[28rem] sm:h-[35rem] md:h-[40rem] rounded-md flex flex-col antialiased items-center justify-center relative overflow-hidden">

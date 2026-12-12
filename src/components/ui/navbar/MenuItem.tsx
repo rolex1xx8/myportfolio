@@ -25,8 +25,8 @@ const MenuItem = ({
       <motion.p
         transition={{ duration: 0.3 }}
         className={`cursor-pointer ${
-          active === item ? "text-white" : "text-[#C1C2D3]"
-        } hover:text-primary text-[1.5vmax] hover:opacity-[0.9]`}
+          active === item ? "text-neon" : "text-pearl/80"
+        } hover:text-neon text-[1.5vmax] hover:opacity-[0.9]`}
       >
         {item}
       </motion.p>
@@ -41,7 +41,7 @@ const MenuItem = ({
               <motion.div
                 transition={transition}
                 layoutId="active" // layoutId ensures smooth animation
-                className="bg-white backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] shadow-xl"
+                className="bg-pearl backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] shadow-xl"
               >
                 <motion.div
                   layout // layout ensures smooth animation
