@@ -22,6 +22,8 @@ export default {
         body: ["Josefin Sans", "sans-serif"],
       },
       animation: {
+        marquee: "marquee 45s linear infinite",
+        current: "current 0.6s linear infinite",
         spotlight: "spotlight 2s ease .75s 1 forwards",
         shimmer: "shimmer 2s linear infinite",
         scroll:
@@ -38,6 +40,8 @@ export default {
         "pearl-card": "0 10px 30px -10px rgba(0, 0, 0, 0.08)",
       },
       keyframes: {
+        marquee: { to: { transform: "translateX(calc(-50% - 1rem))" } },
+        current: { to: { backgroundPosition: "12px 12px" } },
         spotlight: {
           "0%": {
             opacity: 0,

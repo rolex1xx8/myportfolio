@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .firebase
+md-references
 
 # Editor directories and files
 .vscode/*

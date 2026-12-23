@@ -112,7 +112,7 @@ export function Navbar({
           {/* Desktop Navigation Dock: Extrafazant minimalist pill */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex pointer-events-auto items-center gap-1.5 p-1.5 rounded-full bg-[#101010] text-[#F4F4F4] shadow-[0_16px_40px_rgba(0,0,0,0.2)]"
+            className="hidden md:flex isolate pointer-events-auto items-center gap-1.5 p-1.5 rounded-full bg-[#101010] text-[#F4F4F4] shadow-[0_16px_40px_rgba(0,0,0,0.2)]"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeItem === item.label;

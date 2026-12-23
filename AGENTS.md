@@ -20,9 +20,9 @@ There is no test suite. Before finishing a change, run `npm run lint` and `npm r
 
 ## Architecture
 
-- `src/main.tsx` — entry; wraps `<App />` in `HashRouter` + `StrictMode`.
-- `src/App.tsx` — renders sections in order: Navbar → Hero → AboutGrid → Projects → ClientReview → ExperienceCard → ApprochCard → Footer. Also holds `ScrollToSection`, which scrolls to `location.hash` after route changes.
-- Navigation is **hash-based** (`#home`, `#about`, `#project`, `#reviews`, `#experience`, `#approach`, `#contact`). Each section component sets the matching `id`; if you rename or add a section, update the Navbar links and the `id` together. Note that the Projects section id is `project` (singular).
+- `src/main.tsx` — entry; wraps `<App />` in `HashRouter` + `StrictMode`. On the `/admin` path it renders the lazy-loaded `components/Admin.tsx` instead (unlinked on purpose).
+- `src/App.tsx` — renders sections in order: Navbar → Hero → AboutGrid → CareerCircuit → Projects → ClientReview → ExperienceCard → ApprochCard → Footer. Also holds `ScrollToSection`, which scrolls to `location.hash` after route changes.
+- Navigation is **hash-based** (`#home`, `#about`, `#education`, `#project`, `#reviews`, `#experience`, `#approach`, `#contact`). Each section component sets the matching `id`; if you rename or add a section, update the Navbar links and the `id` together. Note that the Projects section id is `project` (singular).
 - `src/components/*.tsx` — one file per page section (top-level components).
 - `src/components/ui/<section>/` — presentational/effect components owned by that section (e.g. `ui/hero/Lampcontainer`, `ui/projects/PinContainer`). These look like Aceternity-style UI primitives; keep them grouped under the section that uses them.
 - `src/utils/cn.ts` — `cn()` helper (`clsx` + `tailwind-merge`). Use it for conditional/merged class names.
@@ -30,8 +30,9 @@ There is no test suite. Before finishing a change, run `npm run lint` and `npm r
 
 ## Data (Firestore)
 
-- `MyProjects` collection — read by `Projects.tsx` via `getDocs`; docs carry a tech list that `techIcons()` maps to icons in `public/*.svg`. Adding a new tech key means adding a `case` in `techIcons` and an icon asset.
-- `MyRequestData` collection — written by `EmailForm.tsx` (`name`, `email`, `description`).
+- `MyProjects` collection — read by `Projects.tsx` via `getDocs`; docs carry a tech list that `src/data/techIcons.ts` maps (case-insensitively) to icons in `public/*.svg`. Adding a new tech key means adding an entry there and an icon asset.
+- `/admin` (`Admin.tsx`) adds, edits and deletes `MyProjects`. It signs in as `admin@portfolio.local`; the key is that Firebase Auth password, and Firestore rules allow writes for that user only (rules: `docs/superpowers/specs/2026-12-23-admin-page-design.md`).
+- `MyRequestData` collection — written by `EmailForm.tsx` (`name`, `email`, `description`). Field `maxLength`s must stay within the limits in the Firestore rules.
 - `database.rules.json` covers the Realtime Database only (locked down: read/write false). Firestore security rules are not in this repo; manage them in the Firebase console.
 
 ## Conventions

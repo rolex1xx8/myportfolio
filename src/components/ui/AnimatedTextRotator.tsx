@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "../../utils/motion";
 import { cn } from "../../utils/cn";
 
 export interface AnimatedTextRotatorProps {

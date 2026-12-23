@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../../utils/motion";
 import { cn } from "../../utils/cn";
 
 export interface EyeFollowButtonProps {

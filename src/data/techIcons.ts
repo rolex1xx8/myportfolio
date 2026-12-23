@@ -1,0 +1,17 @@
+export const TECH_ICON_MAP: Record<string, { label: string; icon: string }> = {
+  vite: { label: "Vite", icon: "/vite-icon.svg" },
+  tailwind: { label: "Tailwind", icon: "/tailwind-icon.svg" },
+  "framer-motion": { label: "Framer Motion", icon: "/framer-icon.svg" },
+  react: { label: "React", icon: "/react-icon.svg" },
+  github: { label: "GitHub", icon: "/github-icon.svg" },
+  express: { label: "Express", icon: "/express-js.svg" },
+  vercel: { label: "Vercel", icon: "/vercel.svg" },
+  threejs: { label: "Three.js", icon: "/three-js.svg" },
+  typescript: { label: "TypeScript", icon: "/typescript.svg" },
+  next: { label: "Next.js", icon: "/nextjs.svg" },
+  netlify: { label: "Netlify", icon: "/netlify-icon.svg" },
+  render: { label: "Render", icon: "/render-icon.svg" },
+  razorpay: { label: "Razorpay", icon: "/razorpay-icon.svg" },
+  stripe: { label: "Stripe", icon: "/stripe-icon.svg" },
+  aws: { label: "AWS", icon: "/aws-icon.svg" },
+};

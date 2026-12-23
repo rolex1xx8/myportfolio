@@ -113,6 +113,7 @@ export function EmailForm({ onClose }: { onClose?: () => void }) {
           </Label>
           <Input
             id="firstname"
+            maxLength={200}
             placeholder="Tyler"
             type="text"
             value={fullName}
@@ -127,6 +128,7 @@ export function EmailForm({ onClose }: { onClose?: () => void }) {
           </Label>
           <Input
             id="email"
+            maxLength={320}
             placeholder="projectmayhem@fc.com"
             type="email"
             value={email}
@@ -141,6 +143,7 @@ export function EmailForm({ onClose }: { onClose?: () => void }) {
           </Label>
           <TextArea
             id="description"
+            maxLength={10000}
             rows={4}
             value={description}
             onChange={(e) => setDescription(e.target.value)}

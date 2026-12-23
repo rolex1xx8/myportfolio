@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../utils/motion";
 import { IconArrowUpRight, IconSparkles } from "@tabler/icons-react";
 import AnimatedTextRotator from "./ui/AnimatedTextRotator";
 

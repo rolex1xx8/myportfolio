@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../../utils/motion";
 import { cn } from "../../utils/cn";
 
 export interface SkillTileItem {

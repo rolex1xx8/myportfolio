@@ -1,12 +1,8 @@
-import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React from "react";
 import { IconMessageHeart, IconQuote } from "@tabler/icons-react";
 import { testimonials } from "../data/testimonialsData";
 
 export const ClientReview: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
-  const [isPaused, setIsPaused] = useState(false);
-
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
@@ -27,33 +23,9 @@ export const ClientReview: React.FC = () => {
       </div>
 
       {/* Infinite Horizontal Carousel */}
-      <div
-        className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <motion.div
-          className="flex gap-8 w-max py-4"
-          animate={
-            shouldReduceMotion || isPaused
-              ? {}
-              : {
-                  x: ["0%", "-50%"],
-                }
-          }
-          transition={
-            shouldReduceMotion
-              ? {}
-              : {
-                  x: {
-                    repeat: Infinity,
-                    repeatType: "loop",
-                    duration: 45,
-                    ease: "linear",
-                  },
-                }
-          }
-        >
+      <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
+        {/* CSS animation, so hovering pauses in place instead of restarting */}
+        <div className="flex gap-8 w-max py-4 animate-marquee hover:[animation-play-state:paused]">
           {duplicatedTestimonials.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
@@ -81,7 +53,7 @@ export const ClientReview: React.FC = () => {
               </div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

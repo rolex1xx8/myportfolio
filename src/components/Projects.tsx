@@ -1,23 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../utils/motion";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../utils/firebase";
 import { fallbackProjects, ProjectItem } from "../data/projectsData";
+import { projectStories } from "../data/projectStories";
+import { TECH_ICON_MAP } from "../data/techIcons";
 import { IconArrowUpRight, IconBriefcase } from "@tabler/icons-react";
 
-const TECH_ICON_MAP: Record<string, { label: string; icon: string }> = {
-  vite: { label: "Vite", icon: "/vite-icon.svg" },
-  tailwind: { label: "Tailwind", icon: "/tailwind-icon.svg" },
-  "framer-motion": { label: "Framer Motion", icon: "/framer-icon.svg" },
-  react: { label: "React", icon: "/react-icon.svg" },
-  github: { label: "GitHub", icon: "/github-icon.svg" },
-  express: { label: "Express", icon: "/express-js.svg" },
-  vercel: { label: "Vercel", icon: "/vercel.svg" },
-  threejs: { label: "Three.js", icon: "/three-js.svg" },
-  typescript: { label: "TypeScript", icon: "/typescript.svg" },
-  next: { label: "Next.js", icon: "/nextjs.svg" },
-  netlify: { label: "Netlify", icon: "/netlify-icon.svg" },
-};
 
 export const Projects: React.FC = () => {
   const [projects, setProjects] = useState<ProjectItem[]>(fallbackProjects);
@@ -77,6 +67,7 @@ export const Projects: React.FC = () => {
           {projects.map((project, index) => {
             const formattedIndex = String(index + 1).padStart(2, "0");
             const totalCount = String(projects.length).padStart(2, "0");
+            const story = projectStories[project.title];
 
             return (
               <motion.article
@@ -91,6 +82,8 @@ export const Projects: React.FC = () => {
                   {/* Media Frame */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0c0c0c] border-b border-white/10">
                     <img
+                      // Google Drive returns 429 for cover requests that send a referrer
+                      referrerPolicy="no-referrer"
                       src={project.cover}
                       alt={project.title}
                       loading="lazy"
@@ -129,6 +122,25 @@ export const Projects: React.FC = () => {
                     <p className="text-sm sm:text-base text-[#F4F4F4]/70 leading-relaxed line-clamp-3 font-normal paraStyle">
                       {project.description}
                     </p>
+                    {story && (
+                      <details className="mt-5">
+                        <summary className="cursor-pointer text-sm font-bold text-[#B9F12F]">
+                          Read the story
+                        </summary>
+                        <dl className="mt-4 space-y-3 text-sm leading-relaxed paraStyle">
+                          {[
+                            ["The problem", story.problem],
+                            ["What I built", story.built],
+                            ["The result", story.result],
+                          ].map(([label, text]) => (
+                            <div key={label}>
+                              <dt className="font-bold text-[#F4F4F4]">{label}</dt>
+                              <dd className="text-[#F4F4F4]/70">{text}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </details>
+                    )}
                   </div>
                 </div>
 
@@ -136,7 +148,7 @@ export const Projects: React.FC = () => {
                 <div className="px-8 pb-8 sm:px-10 sm:pb-10 pt-4 border-t border-white/5 flex items-center justify-between flex-wrap gap-4">
                   <div className="flex items-center gap-2 flex-wrap">
                     {project.tech.map((t) => {
-                      const info = TECH_ICON_MAP[t] || { label: t, icon: "" };
+                      const info = TECH_ICON_MAP[t.toLowerCase()] || { label: t, icon: "" };
                       return (
                         <span
                           key={t}

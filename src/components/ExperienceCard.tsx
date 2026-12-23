@@ -1,5 +1,6 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../utils/motion";
 import { IconBriefcase, IconCalendar, IconChevronRight } from "@tabler/icons-react";
 
 interface ExperienceItem {
@@ -13,21 +14,21 @@ interface ExperienceItem {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    company: "Reboot AI",
-    role: "Full-Stack Developer & Technical Head",
-    period: "Aug 2024 – Present",
-    image: "/website-development.png",
-    description:
-      "Spearheading technical roadmaps, core system architectures, and legacy infrastructure modernizations. Establishing clean-code guidelines, automated testing, and engineering team leadership.",
-    featured: true,
-  },
-  {
     company: "Yukin AI",
     role: "Full-Stack Developer (Freelance)",
     period: "Sep 2024 – Present",
     image: "/webapps-development.png",
     description:
       "Designing and documenting low-latency RESTful APIs and optimizing MongoDB database queries. Architecting and deploying responsive full-stack features with pixel-perfect UI.",
+    featured: true,
+  },
+  {
+    company: "Reboot AI",
+    role: "Full-Stack Developer & Technical Head",
+    period: "Aug 2024 – Jul 2026",
+    image: "/website-development.png",
+    description:
+      "Led technical roadmaps, core system architectures, and legacy infrastructure modernizations. Established clean-code guidelines, automated testing, and engineering team leadership.",
   },
   {
     company: "Rabin's Photography",

@@ -960,6 +960,8 @@ export const PushCharacter3D: React.FC<PushCharacter3DProps> = ({
       aria-hidden="true"
     >
       <Canvas
+        // R3F sets pointer-events: auto on its own wrapper, which would block the whole page
+        style={{ pointerEvents: "none" }}
         dpr={[1, 2]}
         camera={{ position: [0, 0.25, 8], fov: 40 }}
         gl={{

@@ -11,6 +11,7 @@ import ClientReview from "./components/ClientReview";
 import ExperienceCard from "./components/ExperienceCard";
 import ApprochCard from "./components/ApprochCard";
 import Footer from "./components/Footer";
+import CareerCircuit from "./components/CareerCircuit";
 import ExtrafazantCursor from "./components/ui/ExtrafazantCursor";
 
 const ScrollToSection: React.FC = () => {
@@ -58,6 +59,7 @@ export function App() {
           <Hero />
         </OpeningScreen>
         <AboutGrid />
+        <CareerCircuit />
         <Projects />
         <ClientReview />
         <ExperienceCard />

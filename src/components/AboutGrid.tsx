@@ -1,5 +1,6 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../utils/motion";
 import { GlobeCard } from "./ui/aboutgrid/GlobeCard";
 import FloatTiles, { SkillTileItem } from "./ui/FloatTiles";
 import { IconTerminal2, IconWorld, IconUserCheck } from "@tabler/icons-react";
